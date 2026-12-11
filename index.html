@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dexter Endrina · AI Engineer</title>
+<meta name="description" content="Dexter Endrina: AI engineer for smart cities and infrastructure. Ph.D. in Machine Learning, ETH Zürich. Postdoctoral researcher at TU Delft.">
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2e; --card:#121f36; --line:#1f3050;
+    --text:#e6edf7; --muted:#9fb0c8; --accent:#4fd1c5; --accent2:#7aa7ff;
+    --radius:14px; --max:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,18,32,.72);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:.5px}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;font-size:.92rem;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  @media(max-width:720px){.links{display:none}}
+
+  /* hero */
+  header{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  #field{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+  header::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,transparent 0,var(--bg) 75%);pointer-events:none}
+  .hero{position:relative;z-index:2;padding-top:64px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;color:var(--accent);border:1px solid rgba(79,209,197,.35);padding:6px 14px;border-radius:999px;margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(79,209,197,.6);animation:pulse 2s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,209,197,0)}100%{box-shadow:0 0 0 0 rgba(79,209,197,0)}}
+  h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.05;letter-spacing:-1.5px;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--muted);max-width:680px;margin:22px 0 36px}
+  .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:13px 24px;border-radius:10px;font-weight:600;font-size:.95rem;transition:transform .2s,background .2s,border-color .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--accent);color:#06201d}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent)}
+
+  /* sections */
+  section{padding:110px 0}
+  section:nth-of-type(even){background:var(--bg2)}
+  .label{font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
+  h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.5px;margin-bottom:40px}
+
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:18px;font-size:1.05rem}
+  .about p strong{color:var(--text);font-weight:600}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .stat b{display:block;font-size:2rem;color:var(--accent);line-height:1.1}
+  .stat span{font-size:.88rem;color:var(--muted)}
+  @media(max-width:860px){.about{grid-template-columns:1fr}}
+
+  /* focus cards */
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:transform .25s,border-color .25s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(79,209,197,.5)}
+  .icon{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;background:rgba(79,209,197,.12);color:var(--accent);margin-bottom:18px}
+  .card h3{font-size:1.15rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* timeline */
+  .tl{position:relative;padding-left:32px}
+  .tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+  .item{position:relative;margin-bottom:44px}
+  .item::before{content:"";position:absolute;left:-31px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .item .head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;align-items:baseline}
+  .item h3{font-size:1.2rem}
+  .item .role{color:var(--accent2);font-weight:500}
+  .item .when{font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .item .where{font-size:.85rem;color:var(--muted);margin:2px 0 12px}
+  .item ul{list-style:none}
+  .item li{color:var(--muted);padding-left:18px;position:relative;margin-bottom:6px;font-size:.97rem}
+  .item li::before{content:"";position:absolute;left:0;top:.7em;width:7px;height:2px;background:var(--accent)}
+  .sub{font-size:1rem;color:var(--muted);margin:56px 0 28px;letter-spacing:2px;text-transform:uppercase}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .skills h3{font-size:1rem;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.85rem;padding:6px 12px;border-radius:999px;background:rgba(122,167,255,.1);border:1px solid rgba(122,167,255,.25);color:#cfdcf5}
+
+  /* education */
+  .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .edu .card .when{font-size:.85rem;color:var(--accent)}
+  .edu .card h3{margin:6px 0 4px}
+  .honor{margin-top:28px;display:flex;gap:18px;align-items:center;background:linear-gradient(90deg,rgba(79,209,197,.12),rgba(122,167,255,.08));border:1px solid rgba(79,209,197,.35);border-radius:var(--radius);padding:24px 28px}
+  .honor .trophy{font-size:2rem}
+  .honor p{color:var(--muted)}
+  .honor strong{color:var(--text)}
+
+  /* contact */
+  .contact{text-align:center}
+  .contact p{color:var(--muted);max-width:560px;margin:0 auto 32px;font-size:1.05rem}
+  .contact .cta{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;font-size:.85rem;color:var(--muted)}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .dot{animation:none} html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">Dexter<span>.</span>Endrina</a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap hero">
+    <div class="eyebrow"><span class="dot"></span>Postdoctoral Researcher · TU Delft</div>
+    <h1>Dexter Endrina<br><span class="grad">AI for resilient infrastructure.</span></h1>
+    <p class="tagline">AI engineer with a Ph.D. in Machine Learning from ETH Zürich. I build digital twins, physics-informed models and deep learning that runs on constrained hardware, for bridges, roads and flood barriers.</p>
+    <div class="cta">
+      <a class="btn primary" href="#experience">See my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="label">About</div>
+      <h2>Machine learning that holds up in the real world</h2>
+      <p>I work where <strong>machine learning meets civil infrastructure</strong>. At Delft University of Technology I am building digital twins for flood barriers with <strong>Rijkswaterstaat</strong>, the Dutch public works agency, and combining physics-based and data-driven models to diagnose the condition of infrastructure.</p>
+      <p>Before that I spent about four and a half years as a Ph.D. researcher at the <strong>Singapore-ETH Centre</strong>, working on crack detection, vibration anomaly detection and maintenance planning for bridges and other civil structures. I was then a visiting scholar at <strong>HKUST (Guangzhou)</strong>.</p>
+      <p>Earlier I was a deep learning engineer in Zürich, fitting YOLO and SSD onto FPGAs and low-power ASICs. Before that I spent three years leading software projects as an IT project manager.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><b>Ph.D.</b><span>Machine Learning, ETH Zürich</span></div>
+      <div class="stat"><b>10+</b><span>years in software and AI</span></div>
+      <div class="stat"><b>5</b><span>countries: CH, SG, CN, NL, JP</span></div>
+      <div class="stat"><b>1st</b><span>Prize, EMI 2023 Student Dynamics Competition</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="wrap">
+    <div class="label reveal">Focus areas</div>
+    <h2 class="reveal">What I build</h2>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+        <h3>Infrastructure digital twins</h3>
+        <p>Live models of flood barriers, bridges and roads that combine sensor data with engineering physics to track condition and predict degradation.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12h3l3-8 4 16 3-8h7"/></svg></div>
+        <h3>Physics-informed ML</h3>
+        <p>Hybrid models that build physical laws into learning, plus domain adaptation that lets them carry across large networks of sensors.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h3>Edge AI on constrained hardware</h3>
+        <p>Detection networks such as YOLO and SSD, optimized for FPGAs and low-power ASICs and checked in hardware emulators before deployment.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg></div>
+        <h3>Computer vision for inspection</h3>
+        <p>Crack detection and vibration anomaly detection for civil structures, trained on distributed computing at ETH Zürich.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-6"/></svg></div>
+        <h3>Deterioration & maintenance</h3>
+        <p>Large-scale deterioration and maintenance simulation with Monte Carlo methods and partially observable Markov decision processes (POMDPs).</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a7 7 0 0 1 14 0M8.5 12.5a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="17" r="2"/></svg></div>
+        <h3>IoT & mobile sensing</h3>
+        <p>Mobile vibration sensors for road inspection and a dynamic mobile sensing platform built with Singapore's Land Transport Authority.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="label reveal">Experience</div>
+    <h2 class="reveal">Where I've worked</h2>
+
+    <div class="sub reveal">Research</div>
+    <div class="tl">
+      <div class="item reveal">
+        <div class="head"><h3>Delft University of Technology <span class="role">· Postdoctoral Researcher</span></h3><span class="when">Apr 2026 – Present</span></div>
+        <div class="where">Delft, South Holland, Netherlands</div>
+        <ul>
+          <li>Building digital twins for flood barriers with Rijkswaterstaat, for smart and resilient infrastructure.</li>
+          <li>Developing domain adaptation methods for large-scale sensor fusion in infrastructure monitoring.</li>
+          <li>Building hybrid physics-based and data-driven models to diagnose the condition of infrastructure.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="head"><h3>HKUST (Guangzhou) <span class="role">· Visiting Scholar</span></h3><span class="when">Sep 2025 – Mar 2026</span></div>
+        <div class="where">Guangzhou, Guangdong, China</div>
+        <ul>
+          <li>Lectured on support vector machines and random forests for classifying road condition inspections in the IoT thrust's "Data-driven Modeling" course.</li>
+          <li>Developed sparse image recovery algorithms in JAX to reconstruct ocean waves.</li>
+          <li>Built IoT demonstrators, including mobile vibration sensors for road inspection.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="head"><h3>Singapore-ETH Centre <span class="role">· Ph.D. Researcher</span></h3><span class="when">Feb 2021 – Aug 2025</span></div>
+        <div class="where">Singapore</div>
+        <ul>
+          <li>Led a cross-border collaboration between Singapore's Land Transport Authority and master's students from ETHZ and NUS/NTU to build a dynamic mobile sensing platform for infrastructure digital twins.</li>
+          <li>Designed and developed deep learning models for crack detection and vibration anomaly detection on bridges and other civil structures, trained on distributed computing at ETHZ.</li>
+          <li>Simulated large-scale infrastructure deterioration and maintenance with Monte Carlo methods and POMDPs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sub reveal">Industry</div>
+    <div class="tl">
+      <div class="item reveal">
+        <div class="head"><h3>Reexen Technology <span class="role">· Deep Learning Engineer</span></h3><span class="when">Sep 2018 – Jan 2021</span></div>
+        <div class="where">Zürich, Switzerland</div>
+        <ul>
+          <li>Optimized YOLO and SSD architectures with TensorFlow, ONNX and TFLite for FPGAs and low-power ASICs.</li>
+          <li>Built hardware emulators in Python and MATLAB to check network accuracy before deployment.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="head"><h3>Laravel Software Solutions <span class="role">· IT Project Manager & Software Engineer</span></h3><span class="when">Mar 2015 – Aug 2018</span></div>
+        <ul>
+          <li>Led IT projects from planning to delivery, setting timelines, goals and budgets and keeping projects on schedule and within budget.</li>
+          <li>Coordinated developers, designers and other team members to meet milestones, and served as the main client contact.</li>
+          <li>Wrote, tested and maintained application code, fixed bugs, and upgraded existing software to meet new requirements.</li>
+        </ul>
+      </div>
+      <div class="item reveal">
+        <div class="head"><h3>National Institute of Informatics <span class="role">· Research Intern</span></h3></div>
+        <div class="where">Tokyo, Japan</div>
+      </div>
+      <div class="item reveal">
+        <div class="head"><h3>Rapt Touch <span class="role">· Software Development Intern</span></h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="label reveal">Skills</div>
+    <h2 class="reveal">Toolkit</h2>
+    <div class="skills">
+      <div class="card reveal"><h3>Machine Learning & AI</h3><div class="tags">
+        <span class="tag">Deep learning</span><span class="tag">Computer vision</span><span class="tag">Physics-informed ML</span><span class="tag">Domain adaptation</span><span class="tag">Sensor fusion</span><span class="tag">Anomaly detection</span><span class="tag">SVMs</span><span class="tag">Random forests</span></div></div>
+      <div class="card reveal"><h3>Edge & Deployment</h3><div class="tags">
+        <span class="tag">YOLO</span><span class="tag">SSD</span><span class="tag">FPGAs</span><span class="tag">Low-power ASICs</span><span class="tag">Hardware emulation</span><span class="tag">Distributed computing</span></div></div>
+      <div class="card reveal"><h3>Frameworks & Languages</h3><div class="tags">
+        <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">JAX</span><span class="tag">ONNX</span><span class="tag">TFLite</span><span class="tag">MATLAB</span></div></div>
+      <div class="card reveal"><h3>Infrastructure & Modeling</h3><div class="tags">
+        <span class="tag">Digital twins</span><span class="tag">Infrastructure monitoring</span><span class="tag">Hybrid physics/data models</span><span class="tag">Monte Carlo</span><span class="tag">POMDPs</span><span class="tag">IoT sensing</span></div></div>
+      <div class="card reveal"><h3>Leadership</h3><div class="tags">
+        <span class="tag">IT project management</span><span class="tag">Cross-border research</span><span class="tag">University lecturing</span><span class="tag">Client management</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="label reveal">Education & Honors</div>
+    <h2 class="reveal">Academic background</h2>
+    <div class="edu">
+      <div class="card reveal"><div class="when">Mar 2021 – Mar 2025</div><h3>ETH Zürich</h3><p>Doctor of Philosophy (Ph.D.), Machine Learning</p></div>
+      <div class="card reveal"><div class="when">2016 – 2018</div><h3>EPFL</h3><p>Master of Science, Electrical and Electronics Engineering</p></div>
+      <div class="card reveal"><div class="when">2013 – 2016</div><h3>EPFL</h3><p>Bachelor of Science, Electrical and Electronics Engineering</p></div>
+    </div>
+    <div class="honor reveal">
+      <div class="trophy">🏆</div>
+      <p><strong>First Prize, Student Dynamics Competition</strong>, 2023 Engineering Mechanics Conference. Author of several research papers on physics-informed machine learning.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact reveal">
+    <div class="label">Contact</div>
+    <h2>Let's work together</h2>
+    <p>Open to research collaborations and roles in AI for infrastructure, digital twins and edge deployment. Based in Victorias City, Philippines, currently working with TU Delft in the Netherlands.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:dendrina1515@gmail.com">dendrina1515@gmail.com</a>
+      <a class="btn ghost" href="https://linkedin.com/in/dexter-endrina-3a7707407" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Dexter Endrina</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // nav border on scroll
+  const nav = document.getElementById('nav');
+  addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 10), {passive:true});
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // hero: sensor-signal field (waves over a node grid)
+  const c = document.getElementById('field'), x = c.getContext('2d');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w, h, dpr;
+  function size(){ dpr = Math.min(devicePixelRatio||1, 2); w = c.clientWidth; h = c.clientHeight; c.width = w*dpr; c.height = h*dpr; x.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener('resize', size);
+  function draw(t){
+    x.clearRect(0,0,w,h);
+    const lines = 14, step = 34;
+    for (let i = 0; i < lines; i++){
+      const y0 = h*0.18 + i*(h*0.64/lines);
+      x.beginPath();
+      for (let px = 0; px <= w; px += 8){
+        const y = y0 + Math.sin(px*0.006 + t*0.0006 + i*0.45)*14*Math.sin(i*0.3+1) + Math.sin(px*0.017 - t*0.0011 + i)*5;
+        px === 0 ? x.moveTo(px,y) : x.lineTo(px,y);
+      }
+      const a = 0.10 + 0.25*Math.abs(Math.sin(i*0.5 + t*0.0003));
+      x.strokeStyle = i % 3 === 0 ? `rgba(79,209,197,${a})` : `rgba(122,167,255,${a*0.7})`;
+      x.lineWidth = 1; x.stroke();
+    }
+    for (let gx = step/2; gx < w; gx += step*3){
+      for (let gy = h*0.15; gy < h*0.85; gy += step*3){
+        const p = 0.5 + 0.5*Math.sin(t*0.002 + gx*0.01 + gy*0.013);
+        x.fillStyle = `rgba(79,209,197,${0.08 + p*0.35})`;
+        x.beginPath(); x.arc(gx, gy, 1.2 + p*1.3, 0, Math.PI*2); x.fill();
+      }
+    }
+    if (!still) requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+</script>
+</body>
+</html>
